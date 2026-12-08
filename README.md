@@ -4,7 +4,7 @@ CineScale measures how MovieLens ALS training time changes with data size and as
 
 ## Team
 
-SCx61 Distributed Computing, BFCAI Benha University, Fall 2026. Team members and GitHub handles go in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+SCx61 Distributed Computing, BFCAI Benha University, Fall 2026. [Team and contributions](CONTRIBUTIONS.md)
 
 ## The problem
 
@@ -19,6 +19,8 @@ ALS holds the movie factors fixed while updating the user factors, then holds th
 ## Quick start
 
 Start Docker Desktop or Docker Engine, then run these commands from the repo root. The first build downloads the pinned Spark image and Python dependencies. Subsequent runs can use the bundled sample offline.
+
+On Bash, `bash run.sh checkpoint` starts the cluster, confirms both worker registrations, and runs the serial baseline on the bundled sample.
 
 ```text
 docker compose up -d --build --wait --wait-timeout 120
@@ -40,6 +42,10 @@ To run only the serial demo on the host, use Python 3.10–3.13 with `python -m 
 ## Checkpoint results
 
 The baseline scored 107 held-out synthetic ratings at **1.2169 RMSE** and 19,964 held-out MovieLens 100K ratings at **0.9202 RMSE**. Both runs returned five recommendations for user 1. See [checkpoint evidence](docs/checkpoint.md) for the timings and measurement scope.
+
+## What broke and how we fixed it
+
+The first Compose setup sent three builds to the same image tag at once. We moved the build to `node0` and reused its image for both workers. [Failure log](docs/FAILURE_LOG.md)
 
 ## Our extension
 
